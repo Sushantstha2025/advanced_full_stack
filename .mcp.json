@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/usr/bin/php8.3",
+                "/home/acer/Advance_full_stack/workshop/workshop2/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
