@@ -6,4 +6,4 @@
         <button type="submit" class="btn">Create Course</button>
         <a href="{{ route('courses.index') }}">Cancel</a>
     </form>
-</x-layouts.app>
+</x-layouts.app>            

@@ -18,7 +18,8 @@ class CourseController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate($this->rules());
-        $course = Course::create($validated);
+
+        $course = $request->user()->courses()->create($validated);
 
         return response()->json($course, 201);
     }
