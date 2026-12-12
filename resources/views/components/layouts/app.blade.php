@@ -15,5 +15,6 @@
         {{ $slot }}
     </main>
     <x-footer />
+    @stack('scripts')
 </body>
 </html>

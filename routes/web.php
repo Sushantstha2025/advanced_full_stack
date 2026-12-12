@@ -25,6 +25,12 @@ Route::middleware('guest')->group(function () {
 
 // Authenticated routes
 Route::middleware('auth')->group(function () {
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
     Route::resource('students', StudentController::class);
 
     Route::resource('courses', CourseController::class);

@@ -4,11 +4,33 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
+    public function search(Request $request)
+    {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $search = trim((string) ($validated['search'] ?? ''));
+        $user = $request->user();
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : Course::query()->where('user_id', $user->id);
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%'.str_replace(['%', '_'], ['\\%', '\\_'], $search).'%');
+        }
+
+        return response()->json(
+            $query->latest()->get()
+        );
+    }
+
     public function index(Request $request)
     {
         $user = $request->user();
